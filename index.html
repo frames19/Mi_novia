@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feliz Día de la Novia ❤️ | Para Mi Amor</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="assets/icono.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="contenidoPrincipal" class="container">
+    <div class="card">
+      <h1>Feliz Día de la Novia <span>Mi Amor</span></h1>
+      <p class="fecha">1 de Agosto</p>
+      <div class="imagen-flor">
+        <img src="assets/flores.png" alt="Flores rosadas" loading="lazy">
+      </div>
+      <p class="mensaje">
+        En este día especial, quiero que sepas...<br>
+        Eres el amor que ilumina mi vida como el rosa en esta oscuridad.
+      </p>
+      <button onclick="abrirCarta()" class="boton" aria-label="Abrir carta de amor" id="botonAbrir">
+        💖 Abre Mi Corazón
+      </button>
+      <p class="dedicatoria">Para ti, con todo mi amor</p>
+    </div>
+  </div>
+
+  <!-- Modal (Carta) -->
+  <div id="modalCarta" class="modal" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-container">
+      <div class="modal-content">
+        <button class="cerrar" onclick="cerrarCarta()" aria-label="Cerrar carta">&times;</button>
+        <h2>Para Mi Amor</h2>
+        <div class="contenido-carta">
+          <p>
+            Querida mía,<br><br>
+            En este día tan especial, quiero expresarte todo lo que siento en mi corazón.<br><br>
+            Eres la luz que ilumina mis días más oscuros, la melodía que da ritmo a mi vida.
+            Cada momento a tu lado es un tesoro que atesoro profundamente.<br><br>
+            Recuerdo la primera vez que te vi, cómo tu sonrisa iluminó la habitación y cómo
+            desde ese instante supe que quería pasar el resto de mi vida contigo.<br><br>
+            Tus ojos reflejan la profundidad del océano, y en ellos me pierdo cada día.
+            Tu risa es la música más dulce que he escuchado, y tu amor es el regalo más valioso que he recibido.<br><br>
+            En este día, quiero prometerte que siempre estaré a tu lado, en las buenas y en las malas,
+            apoyándote, amándote y construyendo un futuro juntos.<br><br>
+            Eres mi inspiración, mi fortaleza y mi razón para ser mejor cada día.<br><br>
+            Gracias por elegirme, por amarme y por ser tú.<br><br>
+            Con todo mi amor ❤️
+          </p>
+        </div>
+        <button onclick="controlarMusica()" class="boton-musica" id="botonMusica">
+          🔇 Pausar Música
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Música -->
+  <audio id="musica" src="assets/musica.mp3" preload="auto" loop></audio>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

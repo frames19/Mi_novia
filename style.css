@@ -1,0 +1,309 @@
+:root {
+  --color-primario: #ff66b2;
+  --color-secundario: #ff99cc;
+  --color-texto: #ffffff;
+  --color-fondo: #000000;
+  --sombra-destacada: 0 0 30px #ff66b2;
+  --transicion-rapida: all 0.3s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: 'Montserrat', sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  position: relative;
+}
+
+.card {
+  border: 2px solid var(--color-primario);
+  border-radius: 20px;
+  padding: 40px 30px;
+  text-align: center;
+  box-shadow: var(--sombra-destacada);
+  background-color: rgba(0, 0, 0, 0.8);
+  max-width: 500px;
+  width: 100%;
+  backdrop-filter: blur(5px);
+  transition: var(--transicion-rapida);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 40px var(--color-primario);
+}
+
+.card h1 {
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+  color: var(--color-primario);
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.card h1 span {
+  display: block;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-family: 'Dancing Script', cursive;
+  margin-top: 10px;
+}
+
+.fecha {
+  color: var(--color-secundario);
+  margin: 15px 0 25px;
+  font-size: 1.1rem;
+}
+
+.imagen-flor img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: 0 0 20px var(--color-primario);
+  margin-bottom: 25px;
+  transition: var(--transicion-rapida);
+}
+
+.imagen-flor img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 30px var(--color-primario);
+}
+
+.mensaje {
+  color: var(--color-texto);
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+  line-height: 1.8;
+}
+
+.boton {
+  background: transparent;
+  border: 2px solid var(--color-primario);
+  color: var(--color-primario);
+  padding: 12px 25px;
+  font-size: 1.1rem;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: var(--transicion-rapida);
+  box-shadow: 0 0 15px var(--color-primario);
+  font-weight: 600;
+  margin: 10px 0;
+}
+
+.boton:hover, .boton:focus {
+  background: var(--color-primario);
+  color: var(--color-fondo);
+  outline: none;
+  transform: translateY(-3px);
+}
+
+.dedicatoria {
+  margin-top: 30px;
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--color-primario);
+  font-family: 'Dancing Script', cursive;
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.modal.visible {
+  display: block;
+  opacity: 1;
+}
+
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.95);
+  z-index: 1001;
+}
+
+.modal-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1002;
+  padding: 20px;
+}
+
+.modal-content {
+  background-color: rgba(20, 0, 10, 0.9);
+  padding: 40px;
+  border-radius: 15px;
+  width: 100%;
+  max-width: 600px;
+  color: var(--color-texto);
+  box-shadow: var(--sombra-destacada);
+  backdrop-filter: blur(10px);
+  max-height: 80vh;
+  overflow: hidden;
+  border: 1px solid var(--color-primario);
+  position: relative;
+  animation: aparecer 0.5s ease forwards;
+}
+
+@keyframes aparecer {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.cerrar {
+  position: absolute;
+  top: 15px;
+  right: 25px;
+  font-size: 2em;
+  color: var(--color-primario);
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  transition: var(--transicion-rapida);
+  z-index: 1003;
+}
+
+.cerrar:hover {
+  transform: scale(1.2);
+}
+
+.modal-content h2 {
+  font-family: 'Dancing Script', cursive;
+  color: var(--color-primario);
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.contenido-carta {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  text-align: justify;
+  padding-right: 10px;
+  max-height: 60vh;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.contenido-carta::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Corazones flotantes */
+.heart {
+  position: fixed;
+  pointer-events: none;
+  z-index: 1003;
+  filter: drop-shadow(0 0 5px var(--color-primario));
+  will-change: transform;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fallModal {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(50vh) rotate(180deg) scale(1.5);
+  }
+  100% {
+    transform: translateY(100vh) rotate(360deg) scale(0.5);
+    opacity: 0;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .card {
+    padding: 30px 20px;
+  }
+  
+  .modal-content {
+    padding: 30px 20px;
+  }
+  
+  .contenido-carta {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 25px 15px;
+  }
+  
+  .boton {
+    padding: 10px 20px;
+    font-size: 1rem;
+  }
+  
+  .modal-content {
+    width: 95%;
+    padding: 25px 15px;
+  }
+}
+/* Añade estos estilos al final de tu CSS */
+.boton-musica {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: rgba(255,102,178,0.7);
+  border: none;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 30px;
+  cursor: pointer;
+  z-index: 1006;
+  transition: all 0.3s;
+}
+
+.boton-musica:hover {
+  background: rgba(255,102,178,0.9);
+  transform: scale(1.05);
+}
